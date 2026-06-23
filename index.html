@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ACTI beauty salon | 倉敷市児島のエステサロン</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --charcoal: #2a2f2c;
+      --gold:     #c5a05e;
+      --off-white:#faf8f5;
+      --beige:    #e8ddd3;
+      --text:     #3a3530;
+      --sub:      #7a6e65;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Noto Sans JP', sans-serif; color: var(--text);
+           background: var(--off-white); line-height: 1.8; font-size: 15px; }
+
+    /* header */
+    .header { position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px; height: 56px;
+      background: rgba(250,248,245,0.97); border-bottom: 1px solid var(--beige); }
+    .header-logo { font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-weight: 400; letter-spacing: 0.14em;
+      color: var(--charcoal); text-decoration: none; }
+    .header-nav { display: flex; gap: 24px; align-items: center; }
+    .header-nav a { font-size: 0.78rem; letter-spacing: 0.06em;
+      color: var(--sub); text-decoration: none; }
+    .header-nav a:hover { color: var(--charcoal); }
+    .btn-sm { background: var(--charcoal); color: #fff;
+      padding: 7px 16px; border-radius: 2px;
+      font-size: 0.75rem; letter-spacing: 0.08em;
+      text-decoration: none; white-space: nowrap; }
+    .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 22px; height: 1.5px;
+      background: var(--charcoal); margin: 5px 0; }
+
+    /* drawer */
+    .drawer { display: none; position: fixed; top: 56px; left: 0; right: 0; bottom: 0;
+      background: var(--off-white); z-index: 99;
+      flex-direction: column; padding: 32px 24px; gap: 20px; }
+    .drawer.open { display: flex; }
+    .drawer a { font-size: 1rem; color: var(--text); text-decoration: none;
+      padding-bottom: 16px; border-bottom: 1px solid var(--beige); letter-spacing: 0.06em; }
+    .drawer .d-cta { background: var(--charcoal); color: #fff !important;
+      padding: 14px; text-align: center; border-radius: 2px;
+      font-size: 0.85rem; letter-spacing: 0.1em;
+      margin-top: 8px; border-bottom: none !important; }
+
+    /* FV */
+    .fv { margin-top: 56px; display: flex; min-height: calc(100svh - 56px);
+      background-image: linear-gradient(135deg, #1a2420 0%, #2a3a30 40%, #3a5040 70%, #c5a05e 100%);
+      background-size: cover; background-position: center; position: relative; align-items: center; }
+    .fv::before { content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(26,36,32,0.80) 0%, rgba(26,36,32,0.68) 40%, rgba(26,36,32,0.10) 80%); }
+    .fv-photo { display: none; }
+    .fv-inner { position: relative; z-index: 1; max-width: 500px; padding: 48px 48px 48px 64px; }
+    .fv-label { font-family: 'Cormorant Garamond', serif;
+      font-size: 0.72rem; letter-spacing: 0.22em;
+      color: var(--gold); margin-bottom: 16px; display: block; }
+    .fv-title { font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.4rem, 3.8vw, 2.4rem);
+      font-weight: 300; line-height: 1.7; letter-spacing: 0.06em; color: #fff;
+      margin-bottom: 16px; white-space: nowrap; }
+    .fv-sub { font-size: 0.83rem; color: rgba(255,255,255,0.8);
+      letter-spacing: 0.08em; margin-bottom: 36px; line-height: 2; }
+    .btn-reserve { display: inline-block; background: var(--gold); color: #fff;
+      padding: 14px 36px; border-radius: 2px;
+      font-size: 0.8rem; letter-spacing: 0.12em; text-decoration: none; }
+    .btn-reserve:hover { opacity: 0.85; }
+
+    /* sections */
+    .section { padding: 80px 24px; }
+    .section-inner { max-width: 800px; margin: 0 auto; }
+    .section-label { font-family: 'Cormorant Garamond', serif;
+      font-size: 0.7rem; letter-spacing: 0.24em;
+      color: var(--gold); display: block; margin-bottom: 10px; }
+    .section-title { font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.25rem, 3vw, 1.75rem);
+      font-weight: 400; letter-spacing: 0.06em;
+      margin-bottom: 32px; color: var(--charcoal); }
+    .section-alt { background: var(--beige); }
+
+    /* concept */
+    .concept-body { font-size: 0.93rem; line-height: 2.2; color: var(--sub); max-width: 580px; }
+
+    /* trouble */
+    .trouble-section { background: var(--charcoal); padding: 72px 24px 56px; }
+    .trouble-section .section-label { color: var(--gold); }
+    .trouble-section .section-title { color: #fff; margin-bottom: 40px; }
+    .trouble-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .trouble-card { border: 1px solid rgba(197,160,94,0.3); padding: 28px 20px 24px; }
+    .trouble-num { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem;
+      font-weight: 300; color: var(--gold); display: block; margin-bottom: 14px;
+      letter-spacing: 0.08em; line-height: 1; }
+    .trouble-text { font-size: 0.88rem; color: rgba(255,255,255,0.85); line-height: 1.9; }
+
+    /* bridge */
+    .bridge { background: var(--charcoal); padding: 0 24px 64px; text-align: center; }
+    .bridge-inner { max-width: 800px; margin: 0 auto;
+      border-top: 1px solid rgba(197,160,94,0.25); padding-top: 40px; }
+    .bridge-text { font-family: 'Noto Serif JP', serif;
+      font-size: 0.88rem; color: var(--gold);
+      letter-spacing: 0.14em; display: block; margin-bottom: 6px; }
+    .bridge-sub { font-size: 0.78rem; color: rgba(255,255,255,0.4); letter-spacing: 0.08em; }
+
+    /* USP */
+    .usp-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .usp-card { background: var(--off-white); padding: 0;
+      border-top: 2px solid var(--gold); overflow: hidden; }
+    .usp-body { padding: 16px 20px 20px; }
+    .usp-ref { font-family: 'Cormorant Garamond', serif;
+      font-size: 0.68rem; letter-spacing: 0.16em;
+      color: var(--gold); display: block; margin-bottom: 10px; }
+    .usp-title { font-family: 'Noto Serif JP', serif;
+      font-size: 1rem; font-weight: 400; margin-bottom: 10px;
+      color: var(--charcoal); letter-spacing: 0.04em; }
+    .usp-desc { font-size: 0.82rem; color: var(--sub); line-height: 1.9; }
+
+    /* menu */
+    .menu-list { display: flex; flex-direction: column; }
+    .menu-item { display: flex; justify-content: space-between; align-items: baseline;
+      padding: 16px 0; border-bottom: 1px solid var(--beige); }
+    .menu-name { font-size: 0.9rem; color: var(--text); }
+    .menu-price { font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem; color: var(--gold); letter-spacing: 0.06em; }
+    .menu-note { font-size: 0.78rem; color: var(--sub); margin-top: 20px; line-height: 2; }
+
+    /* access */
+    .access-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+    .access-table { width: 100%; border-collapse: collapse; }
+    .access-table td { padding: 11px 0; border-bottom: 1px solid var(--beige);
+      font-size: 0.85rem; vertical-align: top; }
+    .access-table td:first-child { color: var(--sub); width: 90px; padding-right: 16px; white-space: nowrap; }
+    .access-map iframe { display: block; width: 100%; height: 280px; border: none; border-radius: 2px; }
+
+    /* footer */
+    .footer { background: var(--charcoal); color: rgba(255,255,255,0.5);
+      text-align: center; padding: 32px 24px;
+      font-size: 0.75rem; letter-spacing: 0.1em; }
+    .footer-logo { font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; color: #fff; display: block;
+      margin-bottom: 8px; letter-spacing: 0.16em; }
+
+    /* mobile */
+    @media (max-width: 599px) {
+      .header-nav { display: none; }
+      .hamburger { display: block; }
+      .fv { background-image: none; background-color: var(--charcoal);
+        flex-direction: column; height: auto; min-height: 100svh;
+        justify-content: flex-start; align-items: stretch; }
+      .fv::before { display: none; }
+      .fv-photo { display: block; width: 100%; height: 260px;
+        background-image: linear-gradient(135deg, #1a2420 0%, #2a3a30 40%, #3a5040 70%, #c5a05e 100%);
+        background-size: cover; background-position: center 30%; flex-shrink: 0; }
+      .fv-inner { max-width: 100%; width: 100%; background: var(--charcoal);
+        padding: 28px 20px 40px; text-align: center; flex: 1; }
+      .btn-reserve { width: 100%; text-align: center; display: block; }
+      .trouble-section { padding: 48px 16px 40px; }
+      .trouble-grid { grid-template-columns: 1fr; gap: 12px; }
+      .trouble-card { padding: 20px 16px; }
+      .bridge { padding: 0 16px 48px; }
+      .usp-grid { grid-template-columns: 1fr; }
+      .access-grid { grid-template-columns: 1fr; }
+      .section { padding: 48px 16px; }
+      .section-title { font-size: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <a href="#top" class="header-logo">ACTI beauty salon</a>
+    <nav class="header-nav">
+      <a href="#trouble">お悩み</a>
+      <a href="#why">選ばれる理由</a>
+      <a href="#menu">メニュー</a>
+      <a href="#access">アクセス</a>
+      <a href="tel:0864740456" class="btn-sm">電話予約</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="メニューを開く">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div class="drawer" id="drawer">
+    <a href="#trouble" class="drawer-link">こんなお悩みありませんか</a>
+    <a href="#why" class="drawer-link">選ばれる理由</a>
+    <a href="#menu" class="drawer-link">メニュー・料金</a>
+    <a href="#access" class="drawer-link">アクセス</a>
+    <a href="tel:0864740456" class="drawer-link d-cta">お電話でご予約</a>
+  </div>
+
+  <section class="fv" id="top">
+    <div class="fv-photo" aria-hidden="true"></div>
+    <div class="fv-inner">
+      <span class="fv-label">Beauty Salon in Kojima, Kurashiki</span>
+      <h1 class="fv-title">肌が、変わる実感。</h1>
+      <p class="fv-sub">シミ・たるみ・ボディケア。あなたの悩みに、丁寧に向き合います。</p>
+      <a href="tel:0864740456" class="btn-reserve">予約する</a>
+    </div>
+  </section>
+
+  <section class="section" id="concept">
+    <div class="section-inner">
+      <span class="section-label">CONCEPT</span>
+      <h2 class="section-title">通いやすい、本物のエステ</h2>
+      <p class="concept-body">「エステって敷居が高い」そう思っていませんか。ACTI beauty salonは、余計な営業は一切しません。あなたのペースで、あなたの肌と向き合う。児島駅前で、気軽に通えるプロのケアをどうぞ。</p>
+    </div>
+  </section>
+
+  <section class="trouble-section" id="trouble">
+    <div class="section-inner">
+      <span class="section-label">TROUBLE</span>
+      <h2 class="section-title">こんなお悩み、ありませんか？</h2>
+      <div class="trouble-grid">
+        <div class="trouble-card">
+          <span class="trouble-num">01</span>
+          <p class="trouble-text">シミやくすみが気になるけど、何から始めればいいかわからない…</p>
+        </div>
+        <div class="trouble-card">
+          <span class="trouble-num">02</span>
+          <p class="trouble-text">エステサロンって、高額な契約を迫られそうで怖い…</p>
+        </div>
+        <div class="trouble-card">
+          <span class="trouble-num">03</span>
+          <p class="trouble-text">体のむくみや体型が気になるけど、続けられるか不安…</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="bridge">
+    <div class="bridge-inner">
+      <span class="bridge-text">ACTI beauty salonなら、すべて解決できます</span>
+      <span class="bridge-sub">3つのお悩みに、3つの答えを。</span>
+    </div>
+  </div>
+
+  <section class="section section-alt" id="why">
+    <div class="section-inner">
+      <span class="section-label">FEATURES</span>
+      <h2 class="section-title">ACTI beauty salonが選ばれる理由</h2>
+      <div class="usp-grid">
+        <div class="usp-card">
+          <div class="usp-body">
+            <span class="usp-ref">お悩み 01 の答え</span>
+            <div class="usp-title">肌分析カウンセリング</div>
+            <div class="usp-desc">初回は丁寧なカウンセリングからスタート。シミ・たるみ・乾燥など、あなたの肌状態を見極め、最適なケアをご提案します。</div>
+          </div>
+        </div>
+        <div class="usp-card">
+          <div class="usp-body">
+            <span class="usp-ref">お悩み 02 の答え</span>
+            <div class="usp-title">押し売りゼロの安心感</div>
+            <div class="usp-desc">施術中も後も、強引な勧誘は一切ありません。「また来たい」と思えるサロンであり続けることを大切にしています。</div>
+          </div>
+        </div>
+        <div class="usp-card">
+          <div class="usp-body">
+            <span class="usp-ref">お悩み 03 の答え</span>
+            <div class="usp-title">月イチでも続けられる</div>
+            <div class="usp-desc">こじんまりとした個人サロンだから、あなたのペースに合わせた無理のないペースでのケアが可能。少しずつ、確かな変化を。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="menu">
+    <div class="section-inner">
+      <span class="section-label">MENU</span>
+      <h2 class="section-title">メニュー・料金</h2>
+      <div class="menu-list">
+        <div class="menu-item">
+          <span class="menu-name">フェイシャルエステ（シミ・たるみケア）</span>
+          <span class="menu-price">応相談</span>
+        </div>
+        <div class="menu-item">
+          <span class="menu-name">ボディリンパケア</span>
+          <span class="menu-price">応相談</span>
+        </div>
+        <div class="menu-item">
+          <span class="menu-name">痩身・ボディシェイプ</span>
+          <span class="menu-price">応相談</span>
+        </div>
+        <div class="menu-item">
+          <span class="menu-name">フェイシャル＋ボディ コンビネーション</span>
+          <span class="menu-price">応相談</span>
+        </div>
+      </div>
+      <p class="menu-note">
+        料金は施術内容により異なります。初回カウンセリング無料。<br>
+        詳細はお電話またはご来店時にお気軽にご相談ください。
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="access">
+    <div class="section-inner">
+      <span class="section-label">ACCESS</span>
+      <h2 class="section-title">アクセス</h2>
+      <div class="access-grid">
+        <table class="access-table">
+          <tr><td>住所</td><td>岡山県倉敷市児島上の町<br>2丁目8-55 ラ・セゾン1F</td></tr>
+          <tr><td>電話</td><td>086-474-0456</td></tr>
+          <tr><td>営業時間</td><td>月・土・日 10:00〜18:00<br>水・木・金 10:00〜20:00</td></tr>
+          <tr><td>定休日</td><td>火曜日</td></tr>
+          <tr><td>アクセス</td><td>JR児島駅 徒歩圏内</td></tr>
+        </table>
+        <div class="access-map">
+          <iframe
+            src="https://maps.google.com/maps?q=岡山県倉敷市児島上の町2丁目8-55&output=embed"
+            loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span class="footer-logo">ACTI beauty salon</span>
+    <p>岡山県倉敷市児島上の町2丁目8-55 ラ・セゾン1F</p>
+    <p style="margin-top:8px">&copy; 2025 ACTI beauty salon. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const hbg = document.getElementById('hamburger');
+    const drw = document.getElementById('drawer');
+    hbg.addEventListener('click', () => drw.classList.toggle('open'));
+    document.querySelectorAll('.drawer-link').forEach(a => {
+      a.addEventListener('click', () => drw.classList.remove('open'));
+    });
+  </script>
+</body>
+</html>
